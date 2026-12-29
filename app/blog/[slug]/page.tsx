@@ -1,14 +1,15 @@
-import { use } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { DATA_BLOG } from "@/data/blog-posts";
 import { DATA } from "@/data/resume";
-import { parseFrenchDate } from "@/lib/date";
+import { getPost, getPosts } from "@/lib/blog";
 import BlogPostView from "@/components/blog/blog-post-view";
 
+// Tout est prérendu : un slug inconnu donne une 404.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
-  return DATA_BLOG.map((post) => ({
+  return getPosts().map((post) => ({
     slug: post.slug,
   }));
 }
@@ -19,7 +20,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = DATA_BLOG.find((p) => p.slug === slug);
+  const post = getPost(slug);
 
   if (!post) return {};
 
@@ -38,8 +39,8 @@ export async function generateMetadata({
       description: post.excerpt,
       url: postUrl,
       type: "article",
-      publishedTime: parseFrenchDate(post.date).toISOString(),
-      modifiedTime: parseFrenchDate(post.date).toISOString(),
+      publishedTime: new Date(post.date).toISOString(),
+      modifiedTime: new Date(post.date).toISOString(),
       section: post.category,
       tags: [...post.tags],
       authors: [DATA.url],
@@ -52,23 +53,19 @@ export async function generateMetadata({
   };
 }
 
-export default function BlogPost({
+export default async function BlogPost({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = use(params);
-  const post = DATA_BLOG.find((p) => p.slug === slug);
+  const { slug } = await params;
+  const post = getPost(slug);
 
   if (!post) return notFound();
 
   const postUrl = `${DATA.url}/blog/${post.slug}`;
 
-  const published = parseFrenchDate(post.date).toISOString();
-  const words = post.content
-    .map((c) => c.text)
-    .join(" ")
-    .split(/\s+/).length;
+  const published = new Date(post.date).toISOString();
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -85,7 +82,7 @@ export default function BlogPost({
     publisher: { "@id": `${DATA.url}/#person` },
     isPartOf: { "@id": `${DATA.url}/#website` },
     articleSection: post.category,
-    wordCount: words,
+    wordCount: post.words,
     keywords: post.tags.join(", "),
     timeRequired: `PT${parseInt(post.readTime)}M`,
     inLanguage: "fr-FR",
@@ -120,11 +117,11 @@ export default function BlogPost({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
       />
       <BlogPostView post={post} />
     </>

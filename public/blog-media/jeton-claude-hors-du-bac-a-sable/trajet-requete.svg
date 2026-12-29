@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 660" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="22">
+  <rect width="480" height="660" fill="#1428b8"/>
+  <rect x="32" y="32" width="432" height="88" fill="#000000"/>
+  <rect x="24" y="24" width="432" height="88" fill="#1428b8" stroke="#f4f6ff" stroke-width="3"/>
+  <text x="44" y="60" fill="#f4f6ff">claude</text>
+  <text x="44" y="92" fill="#aab4f0">envoie le faux jeton</text>
+  <path d="M240 120 V150" stroke="#4ff0f0" stroke-width="4"/>
+  <path d="M229 146 L240 162 L251 146 Z" fill="#4ff0f0"/>
+  <rect x="32" y="170" width="432" height="88" fill="#000000"/>
+  <rect x="24" y="162" width="432" height="88" fill="#1428b8" stroke="#f4f6ff" stroke-width="3"/>
+  <text x="44" y="198" fill="#f4f6ff">relais local</text>
+  <text x="44" y="230" fill="#aab4f0">dans le conteneur</text>
+  <path d="M240 258 V306" stroke="#4ff0f0" stroke-width="4"/>
+  <path d="M229 302 L240 318 L251 302 Z" fill="#4ff0f0"/>
+  <text x="264" y="296" fill="#4ff0f0">socket Unix</text>
+  <rect x="32" y="326" width="432" height="88" fill="#000000"/>
+  <rect x="24" y="318" width="432" height="88" fill="#1428b8" stroke="#ffe44d" stroke-width="3"/>
+  <text x="44" y="354" fill="#ffe44d">proxy du bot</text>
+  <text x="44" y="386" fill="#f4f6ff">filtre chaque demande</text>
+  <path d="M240 414 V462" stroke="#4ff0f0" stroke-width="4"/>
+  <path d="M229 458 L240 474 L251 458 Z" fill="#4ff0f0"/>
+  <text x="264" y="452" fill="#4ff0f0">autorisée</text>
+  <rect x="32" y="482" width="432" height="56" fill="#000000"/>
+  <rect x="24" y="474" width="432" height="56" fill="#1428b8" stroke="#f4f6ff" stroke-width="3"/>
+  <text x="44" y="510" fill="#f4f6ff">API Claude, vrai jeton</text>
+  <rect x="24" y="558" width="432" height="78" fill="#b3121f"/>
+  <text x="44" y="591" fill="#ffffff">Toute autre demande :</text>
+  <text x="44" y="621" fill="#ffffff">erreur 403</text>
+</svg>

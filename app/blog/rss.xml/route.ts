@@ -1,6 +1,5 @@
-import { DATA_BLOG } from "@/data/blog-posts";
 import { DATA } from "@/data/resume";
-import { parseFrenchDate } from "@/lib/date";
+import { getPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -8,7 +7,7 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function GET() {
-  const items = DATA_BLOG.map((post) => {
+  const items = getPosts().map((post) => {
     const url = `${DATA.url}/blog/${post.slug}`;
     return `    <item>
       <title>${esc(post.title)}</title>
@@ -16,7 +15,7 @@ export function GET() {
       <guid isPermaLink="true">${url}</guid>
       <description>${esc(post.excerpt)}</description>
       <category>${esc(post.category)}</category>
-      <pubDate>${parseFrenchDate(post.date).toUTCString()}</pubDate>
+      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
     </item>`;
   }).join("\n");
 

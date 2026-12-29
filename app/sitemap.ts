@@ -1,13 +1,12 @@
 import { MetadataRoute } from "next";
 import { DATA } from "@/data/resume";
-import { DATA_BLOG } from "@/data/blog-posts";
-import { parseFrenchDate } from "@/lib/date";
+import { getPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = DATA.url.replace(/\/$/, "");
-  const posts = DATA_BLOG.map((post) => ({
+  const posts = getPosts().map((post) => ({
     url: `${base}/blog/${post.slug}`,
-    lastModified: parseFrenchDate(post.date),
+    lastModified: new Date(post.date),
     changeFrequency: "yearly" as const,
     priority: 0.7,
     images: [`${base}/blog/${post.slug}/opengraph-image`],

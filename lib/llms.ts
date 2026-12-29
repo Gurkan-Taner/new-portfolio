@@ -1,5 +1,5 @@
-import { DATA_BLOG } from "@/data/blog-posts";
 import { DATA } from "@/data/resume";
+import { getPosts, withAbsoluteUrls } from "@/lib/blog";
 
 const url = (path = "") => `${DATA.url}${path}`;
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -78,12 +78,13 @@ export function buildLlmsTxt({ full }: { full: boolean }) {
   }
 
   push("", "## Blog", "");
-  for (const post of DATA_BLOG) {
-    push(`- [${post.title}](${url(`/blog/${post.slug}`)}) (${post.date}): ${post.excerpt}`);
+  const posts = getPosts();
+  for (const post of posts) {
+    push(`- [${post.title}](${url(`/blog/${post.slug}`)}) (${post.dateLabel}): ${post.excerpt}`);
   }
 
   if (full) {
-    for (const post of DATA_BLOG) {
+    for (const post of posts) {
       push(
         "",
         "---",
@@ -91,14 +92,10 @@ export function buildLlmsTxt({ full }: { full: boolean }) {
         `# ${post.title}`,
         "",
         `Source : ${url(`/blog/${post.slug}`)}`,
-        `Auteur : ${DATA.name}, ${post.date}`,
+        `Auteur : ${DATA.name}, ${post.dateLabel}`,
         ""
       );
-      for (const c of post.content) {
-        if (c.type === "heading") push(`## ${c.text}`, "");
-        else if (c.type === "quote") push(`> ${c.text}`, "");
-        else push(c.text, "");
-      }
+      push(withAbsoluteUrls(post.body, DATA.url).trim(), "");
     }
   }
 

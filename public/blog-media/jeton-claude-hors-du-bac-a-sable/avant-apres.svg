@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 590" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="22">
+  <rect width="480" height="590" fill="#1428b8"/>
+  <text x="24" y="40" font-size="26" fill="#ffe44d">AVANT</text>
+  <rect x="32" y="64" width="432" height="208" fill="#000000"/>
+  <rect x="24" y="56" width="432" height="208" fill="#1428b8" stroke="#f4f6ff" stroke-width="3"/>
+  <text x="44" y="92" fill="#4ff0f0">Conteneur</text>
+  <text x="44" y="124" fill="#f4f6ff">agent, code, paquets</text>
+  <rect x="44" y="148" width="392" height="92" fill="#b3121f"/>
+  <text x="64" y="186" fill="#ffffff">VRAI JETON</text>
+  <text x="64" y="218" fill="#ffffff">dans la même boîte</text>
+  <text x="24" y="312" font-size="26" fill="#ffe44d">APRÈS</text>
+  <rect x="32" y="336" width="432" height="88" fill="#000000"/>
+  <rect x="24" y="328" width="432" height="88" fill="#1428b8" stroke="#f4f6ff" stroke-width="3"/>
+  <text x="44" y="364" fill="#4ff0f0">Conteneur</text>
+  <text x="44" y="396" fill="#f4f6ff">faux jeton seulement</text>
+  <path d="M240 424 V462" stroke="#4ff0f0" stroke-width="4"/>
+  <path d="M229 458 L240 474 L251 458 Z" fill="#4ff0f0"/>
+  <rect x="32" y="482" width="432" height="88" fill="#000000"/>
+  <rect x="24" y="474" width="432" height="88" fill="#1428b8" stroke="#ffe44d" stroke-width="3"/>
+  <text x="44" y="510" fill="#ffe44d">Bot, hors du conteneur</text>
+  <text x="44" y="542" fill="#f4f6ff">proxy + vrai jeton</text>
+</svg>

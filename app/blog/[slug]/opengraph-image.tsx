@@ -1,15 +1,17 @@
 import { ImageResponse } from "next/og";
 
-import { DATA_BLOG } from "@/data/blog-posts";
 import { DATA } from "@/data/resume";
+import { getPost, getPosts } from "@/lib/blog";
 import { OG, OgWindow, ogFonts, ogSize } from "@/lib/og";
 
 export const alt = "Article du blog de Gurkan Taner";
 export const size = ogSize;
 export const contentType = "image/png";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return DATA_BLOG.map((post) => ({ slug: post.slug }));
+  return getPosts().map((post) => ({ slug: post.slug }));
 }
 
 export default async function Image({
@@ -18,17 +20,18 @@ export default async function Image({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = DATA_BLOG.find((p) => p.slug === slug);
+  const post = getPost(slug);
 
   return new ImageResponse(
     (
       <OgWindow title={`less ${slug}.md`} cmd="gurkan-taner.fr/blog">
         <div style={{ fontSize: 34, color: OG.cyan }}>
-          {post ? `${post.category}, ${post.date}, ${post.readTime} de lecture` : "Blog"}
+          {post ? `${post.category}, ${post.dateLabel}, ${post.readTime} de lecture` : "Blog"}
         </div>
         <div
           style={{
-            fontSize: 92,
+            // Au-delà de 50 caractères, le titre déborderait sur la signature
+            fontSize: (post?.title.length ?? 0) > 50 ? 72 : 92,
             lineHeight: 0.95,
             color: OG.yellow,
             marginTop: 18,

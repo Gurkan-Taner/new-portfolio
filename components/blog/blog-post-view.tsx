@@ -1,30 +1,16 @@
-"use client";
-
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 
+import Markdown from "@/components/blog/markdown";
+import QuitKey from "@/components/blog/quit-key";
 import Footer from "@/components/tui/footer";
 import Window from "@/components/tui/window";
-import { BlogPost } from "@/data/blog-posts";
 import { DATA } from "@/data/resume";
-import { parseFrenchDate } from "@/lib/date";
-import { isTyping } from "@/lib/sections";
+import type { BlogPost } from "@/lib/blog";
 
 export default function BlogPostView({ post }: { post: BlogPost }) {
-  const router = useRouter();
-
-  // Comme dans less : « q » pour quitter la lecture.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "q" && !isTyping(e)) router.push("/blog");
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [router]);
-
   return (
     <main className="mx-auto max-w-[56rem] px-4 md:px-8 pt-16 md:pt-20 flex flex-col gap-16">
+      <QuitKey />
       <Window as="article" title={`less ${post.slug}.md`} titleAs="p">
         <Link
           href="/blog"
@@ -37,8 +23,8 @@ export default function BlogPostView({ post }: { post: BlogPost }) {
         <header className="mb-10">
           <p className="ui text-xl text-cyan mb-2">
             {post.category},{" "}
-            <time dateTime={parseFrenchDate(post.date).toISOString().slice(0, 10)}>
-              {post.date}
+            <time dateTime={post.date}>
+              {post.dateLabel}
             </time>
             , {post.readTime} de lecture, par{" "}
             <Link href="/" rel="author" className="underline underline-offset-4 hover:text-yellow">
@@ -50,31 +36,7 @@ export default function BlogPostView({ post }: { post: BlogPost }) {
           </h1>
         </header>
 
-        <div className="flex flex-col gap-6 max-w-[68ch] text-base leading-[1.75]">
-          {post.content.map((item, i) => {
-            if (item.type === "heading") {
-              return (
-                <h2 key={i} className="ui text-4xl leading-none text-yellow mt-8">
-                  <span className="text-fg-dim" aria-hidden="true">
-                    ##{" "}
-                  </span>
-                  {item.text}
-                </h2>
-              );
-            }
-            if (item.type === "quote") {
-              return (
-                <blockquote
-                  key={i}
-                  className="border-l-4 border-cyan pl-5 py-1 text-cyan"
-                >
-                  {item.text}
-                </blockquote>
-              );
-            }
-            return <p key={i}>{item.text}</p>;
-          })}
-        </div>
+        <Markdown post={post} />
 
         <footer className="mt-12 pt-6 border-t-2 border-fg-dim flex flex-wrap items-center justify-between gap-4">
           <ul className="flex flex-wrap gap-x-4 ui text-xl text-fg-dim">
